@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Walmart Reels</title>
+  <link rel="stylesheet" href="{{ url_for('reel_static_file', filename='style.css') }}">
+
+</head>
+<body>
+
+  <button class="sound-toggle" onclick="toggleGlobalSound()">🔇</button>
+
+  <div class="reels-container">
+    <section class="reel">
+      <div class="reel-box">
+        <video src="{{ url_for('reel_static_file', filename='videos/Reel1.mp4') }}"></video>
+
+        <div class="overlay">
+          <h3>Everyday Kurta</h3>
+          <button onclick="startAR('shirt1.png')">Try Now</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="reel">
+      <div class="reel-box">
+        <video src="{{ url_for('reel_static_file', filename='videos/Reel2.mp4') }}"></video>
+        <div class="overlay">
+          <h3>Earings</h3>
+          <button onclick="jewelAR('jewel1.png')">Try Now</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="reel">
+      <div class="reel-box">
+        <video src="{{ url_for('reel_static_file', filename='videos/Reel3.mp4') }}"></video>
+        <div class="overlay">
+          <h3>Glasses</h3>
+          <button onclick="specsAR('specs1.png')">Try Now</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="{{ url_for('reel_static_file', filename='script.js') }}"></script>
+
+</body>
+</html>

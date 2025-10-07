@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Walmart Chatbot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('bot_static', filename='style.css') }}">
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">
+      <img src="{{ url_for('bot_static', filename='spark-icon.svg') }}">
+
+      Walmart AI Bot
+    </div>
+
+    <div class="chat-messages" id="chat">
+      <!-- Chat will dynamically appear here -->
+    </div>
+
+    <div class="chat-input-area">
+      <div class="info-buttons">
+        <button onclick="appendTrait('Skin Tone: ')">Skin Tone</button>
+        <button onclick="appendTrait('Body Shape: ')">Body Shape</button>
+        <button onclick="appendTrait('Face Shape: ')">Face Shape</button>
+      </div>
+
+      <form class="chat-form" id="chatForm">
+        <span class="search-icon">
+          <img src="{{ url_for('bot_static', filename='search_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg') }}">
+
+        </span>
+
+        <input type="text" id="message" placeholder="Type your style question...">
+        
+        <label for="imageUpload" class="upload-label">+</label>
+        <input type="file" id="imageUpload" name="image" accept="image/*" hidden>
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+  <script src="{{ url_for('bot_static', filename='script.js') }}"></script>
+
+</body>
+</html>
